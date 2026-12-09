@@ -156,12 +156,10 @@ section {
 }
 
 .flexbox {
-  width: 60%;
+  width: 90%;
   max-width: 1400px;
-  margin-left: auto;
-  margin-right: 20px;
+  margin: 0 auto;
   height: auto;
-  min-width: 0;
 }
 
 ul {
