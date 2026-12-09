@@ -104,7 +104,8 @@ li + li {
   padding: 10px;
   box-shadow: 0 0 15px cyan;
   background-color: rgba(31, 188, 154, 0.452);
-  color: black;
+ color: #ffffff;
+background-color: rgba(15, 85, 76, 0.95);
   font-family: "Oswald", sans-serif;
   text-align: center;
   font-size: 1.1rem;
@@ -306,7 +307,16 @@ footer a {
 @media screen and (max-width: 768px) {
 
   body {
+    background-image: linear-gradient(
+      160deg,
+      #071525,
+      #152b42,
+      #103d49
+    );
+
+    background-size: 100% 100%;
     background-attachment: scroll;
+    background-repeat: no-repeat;
   }
 
   header {
@@ -319,11 +329,13 @@ footer a {
     margin: 20px auto;
   }
 
-  h1 {
-    font-size: 2rem;
-    letter-spacing: 1px;
-    text-align: center;
-  }
+h1 {
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 10px;
+  overflow-wrap: break-word;
+}  
 
   .subtitle {
     font-size: 1rem;
