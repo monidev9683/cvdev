@@ -1,22 +1,27 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
 
 @font-face {
   font-family: "DMSerifDisplay";
   src: url("./fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-display: swap;
 }
+
+/* CONFIGURATION GENERALE */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  background: url(./img/background-cv.jpeg) no-repeat center center fixed;
+  background: url("./img/background-cv.jpeg") no-repeat center center fixed;
   background-size: cover;
+  background-color: #152b42;
   font-family: "DMSerifDisplay", serif;
   min-height: 100vh;
   margin: 0;
 }
+
+/* HEADER */
 
 header {
   text-align: center;
@@ -26,10 +31,9 @@ header {
 
 header img {
   display: block;
-  margin: 30px auto;
-  width: clamp(150px, 20vw, 300px);
+  margin: 45px auto;
+  width: 300px;
   max-width: 100%;
-  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
@@ -38,52 +42,83 @@ header img {
 h1 {
   background-color: rgba(154, 230, 164, 0.239);
   margin: 0;
-  padding: 15px;
   width: 100%;
   text-transform: uppercase;
   letter-spacing: 3px;
   text-align: right;
-  font-size: clamp(2rem, 4vw, 5rem);
+  font-size: clamp(2rem, 5vw, 5rem);
   text-shadow: 8px 6px 6px rgba(33, 35, 36, 0.905);
   color: rgb(219, 213, 224);
-  font-family: Oswald, sans-serif;
+  font-family: "Oswald", sans-serif;
   overflow-wrap: anywhere;
 }
 
+.subtitle {
+  color: antiquewhite;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  background: rgba(4, 1, 34, 0.87);
+  padding: 12px;
+  border-radius: 15px;
+}
+
+/* TEXTES ET LIENS */
+
 a {
   color: inherit;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: rgb(154, 230, 164);
 }
 
 h2 {
-  margin: 15px 0;
+  margin: 20px 0;
 }
+
+h3 {
+  margin: 12px 0;
+}
+
+p,
+li {
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+/* CONTACT */
 
 #donnees {
   border: 3px solid rgb(95, 84, 90);
   border-radius: 20px;
   width: 100%;
-  max-width: 100%;
-  padding: 15px;
-  margin: 10px 0;
+  padding: 10px;
   box-shadow: 0 0 15px cyan;
   background-color: rgba(31, 188, 154, 0.452);
-  color: white;
-  font-family: Oswald, sans-serif;
+  color: black;
+  font-family: "Oswald", sans-serif;
   text-align: center;
   font-size: 1.1rem;
   overflow-wrap: anywhere;
 }
 
-.contact {
-  width: 90%;
-  max-width: 1200px;
-  background: rgba(238, 54, 198, 0.418);
-  margin: 0 auto;
-  border: 3px solid rgb(175, 15, 135);
-  border-radius: 20px;
-  box-shadow: -1px -9px 16px 10px rgba(47, 177, 123, 0.705);
-  padding: 20px;
+.stage {
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgba(154, 230, 164, 0.45);
 }
+
+/* PROFIL */
 
 .profil {
   font-size: 1.4rem;
@@ -91,12 +126,15 @@ h2 {
   color: antiquewhite;
   border-radius: 25px;
   width: 70%;
-  max-width: 1400px;
   margin: 20px auto;
-  padding: 20px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  padding: 25px;
 }
+
+.profil strong {
+  color: rgb(154, 230, 164);
+}
+
+/* SECTIONS ET CADRES */
 
 section {
   border: 2px solid rgb(214, 200, 200);
@@ -104,48 +142,102 @@ section {
   font-size: 1.5rem;
   margin: 20px 0;
   padding: 15px;
-  background-color: rgba(35, 35, 37, 0.75);
+  background-color: rgba(35, 35, 37, 0.78);
   color: rgb(216, 200, 215);
-  overflow-wrap: anywhere;
+  min-width: 0;
 }
+
+.flexbox {
+  margin-left: auto;
+  margin-right: 20px;
+  width: 60%;
+  height: auto;
+}
+
+/* LOGOS */
 
 .logo {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-around;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 15px;
 }
 
 .logo img {
-  width: clamp(65px, 8vw, 130px);
-  max-width: 100%;
+  width: 130px;
+  max-width: 40%;
   height: auto;
   object-fit: contain;
 }
+
+/* COMPETENCES EN GRILLE */
 
 .competences {
   width: 100%;
-  margin: 0;
 }
 
-.competences img {
-  width: 20%;
-  max-width: 150px;
-  height: auto;
-  object-fit: contain;
+.competences-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
 
-.hobbies ul {
-  flex: 1;
+.cadre {
+  border: 1px solid rgb(214, 200, 200);
+  border-radius: 15px 0 15px 0;
+  padding: 15px;
+  background-color: rgba(4, 1, 34, 0.55);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
+
+.cadre h3 {
+  color: rgb(154, 230, 164);
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+}
+
+.cadre .logo img {
+  width: 100px;
+}
+
+.cadre li {
+  font-size: 1.1rem;
+}
+
+.cadre p {
+  font-size: 1.1rem;
+}
+
+/* PROJETS */
+
+.projets > .cadre {
+  margin-bottom: 15px;
+}
+
+/* EXPERIENCES PROFESSIONNELLES */
+
+.experience .cadre {
+  margin-bottom: 15px;
+}
+
+.experience .cadre:last-child {
+  margin-bottom: 0;
+}
+
+/* HOBBIES */
 
 .hobbies-contenu {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  flex-wrap: wrap;
   gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hobbies-contenu ul {
+  flex: 1 1 200px;
 }
 
 .hobbies-contenu img {
@@ -155,16 +247,13 @@ section {
   object-fit: contain;
 }
 
-.flexbox {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
-  height: auto;
-}
+/* FOOTER */
 
-ul {
-  list-style: none;
-  padding-left: 15px;
+footer {
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  padding: 20px;
 }
 
 footer img {
@@ -176,14 +265,43 @@ footer img {
   object-fit: contain;
 }
 
-footer {
-  text-align: center;
+footer a {
   color: white;
-  font-size: 1.2rem;
-  padding: 20px;
 }
 
-/* TABLETTES ET SMARTPHONES */
+/* DEVISE PERSONNELLE */
+
+.devise {
+  font-style: italic;
+  font-size: 1.5rem;
+  color: antiquewhite;
+  background-color: rgba(4, 1, 34, 0.87);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 30px auto;
+  width: 90%;
+}
+
+/* RESPONSIVE TABLETTE */
+
+@media screen and (max-width: 1000px) {
+
+  .flexbox,
+  .profil {
+    width: calc(100% - 40px);
+    margin: 20px auto;
+  }
+
+  section {
+    font-size: 1.2rem;
+  }
+
+  .logo img {
+    width: 100px;
+  }
+}
+
+/* RESPONSIVE GSM */
 
 @media screen and (max-width: 768px) {
 
@@ -196,15 +314,9 @@ footer {
     padding: 10px;
   }
 
-  .flexbox {
-    width: calc(100% - 30px);
-    margin: 0 auto;
-  }
-
-  section {
-    width: 100%;
-    margin: 10px 0;
-    font-size: 1rem;
+  header img {
+    width: 180px;
+    margin: 20px auto;
   }
 
   h1 {
@@ -213,10 +325,23 @@ footer {
     text-align: center;
   }
 
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .flexbox,
   .profil {
-    width: calc(100% - 30px);
-    max-width: 100%;
-    margin: 10px auto;
+    width: calc(100% - 24px);
+    margin: 12px auto;
+  }
+
+  section {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 1.1rem;
+  }
+
+  .profil {
     font-size: 1rem;
     padding: 15px;
   }
@@ -225,48 +350,52 @@ footer {
     font-size: 1rem;
   }
 
-  header img {
-    width: 180px;
-    height: 180px;
-  }
-
   .logo {
     justify-content: center;
     gap: 15px;
   }
 
-  .logo img {
+  .logo img,
+  .cadre .logo img {
     width: 65px;
-    height: auto;
   }
 
-  .competences img {
-    width: 25%;
-    max-width: 90px;
+  .competences-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .cadre {
+    padding: 12px;
+  }
+
+  .cadre p,
+  .cadre li {
+    font-size: 1rem;
   }
 
   .hobbies-contenu img {
-    width: 100px;
+    width: 120px;
+  }
+
+  .devise {
+    font-size: 1.1rem;
   }
 }
 
-/* IMPRESSION DU CV EN A4 */
+/* VERSION IMPRIMABLE */
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
 
 @media print {
 
-  @page {
-    size: A4 portrait;
-    margin: 8mm;
-  }
-
   body {
-    margin: 0;
-    min-height: auto;
-    font-size: 10pt;
-    overflow: visible;
     background: white;
     color: #222;
-    print-color-adjust: exact;
+    font-size: 10pt;
+    min-height: auto;
   }
 
   header {
@@ -275,103 +404,92 @@ footer {
   }
 
   header img {
-    width: 100px;
-    height: 100px;
+    width: 80px;
     margin: 5px auto;
   }
 
   h1 {
     font-size: 20pt;
     margin: 0;
-    padding: 5px;
-    letter-spacing: 1px;
     text-align: center;
     text-shadow: none;
     color: #222;
+    background: white;
   }
 
   h2 {
-    margin: 5px;
-  }
-
-  #donnees {
-    width: 100%;
-    max-width: 100%;
     margin: 5px 0;
-    padding: 5px;
-    transform: none;
-    font-size: 10pt;
-    box-shadow: none;
-    color: #222;
-    height: auto;
   }
 
-  .contact {
-    min-height: auto;
-    height: auto;
-    width: 100%;
-    margin: 0;
-    box-shadow: none;
+  h3 {
+    margin: 4px 0;
   }
 
-  .profil {
-    width: 100%;
-    max-width: 100%;
-    margin: 5px 0;
-    padding: 8px;
-    position: static;
-    font-size: 10pt;
-    height: auto;
+  .subtitle,
+  #donnees,
+  .profil,
+  section,
+  .cadre,
+  .devise {
     background: white;
     color: #222;
+    box-shadow: none;
+    border-radius: 0;
   }
 
+  .profil,
   .flexbox {
     width: 100%;
-    max-width: 100%;
-    margin: 0;
-    height: auto;
+    margin: 5px 0;
+  }
+
+  .profil,
+  section,
+  #donnees {
+    font-size: 10pt;
+    padding: 6px;
+  }
+
+  .profil strong,
+  .cadre h3 {
+    color: #222;
   }
 
   section {
-    width: 100%;
-    font-size: 10pt;
     margin: 5px 0;
-    padding: 8px;
-    border-radius: 0;
+  }
+
+  .cadre {
     break-inside: avoid;
-    background: white;
-    color: #222;
+    padding: 5px;
   }
 
-  .competences {
-    width: 100%;
-    margin: 0;
+  .cadre p,
+  .cadre li {
+    font-size: 10pt;
   }
 
-  .logo {
+  .competences-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px;
-    flex-wrap: wrap;
   }
 
   .logo img,
-  .competences img {
+  .cadre .logo img {
     width: 40px;
-    height: auto;
-  }
-
-  .hobbies-contenu {
-    gap: 5px;
   }
 
   .hobbies-contenu img {
     width: 50px;
-    margin: 0;
   }
 
   footer {
+    color: #222;
     font-size: 9pt;
     padding: 5px;
+  }
+
+  footer a {
     color: #222;
   }
 
@@ -381,10 +499,9 @@ footer {
     padding: 3px;
   }
 
-  section,
-  .profil,
-  .contact,
-  #donnees {
-    border-radius: 0;
+  .devise {
+    font-size: 11pt;
+    padding: 5px;
+    margin: 10px auto;
   }
 }
