@@ -517,3 +517,75 @@ h1 {
     margin: 10px auto;
   }
 }
+/* BOUTONS INTERACTIFS DU CV */
+
+.cv-actions {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.cv-actions a,
+.cv-actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: white;
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.github-btn {
+  background-color: #24292f;
+}
+
+.linkedin-btn {
+  background-color: #0a66c2;
+}
+
+.pdf-btn {
+  background-color: #187b69;
+}
+
+.cv-actions a:hover,
+.cv-actions button:hover {
+  background-color: #218c79;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.cv-actions a:focus-visible,
+.cv-actions button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+/* ADAPTATION SUR GSM */
+
+@media screen and (max-width: 768px) {
+  .cv-actions {
+    flex-direction: column;
+  }
+
+  .cv-actions a,
+  .cv-actions button {
+    width: 100%;
+  }
+}
+
+/* MASQUER LES BOUTONS A L'IMPRESSION */
+
+@media print {
+  .cv-actions {
+    display: none !important;
+  }
+}
